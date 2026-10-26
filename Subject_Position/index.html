@@ -1,1 +1,323 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Position Quiz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 600px;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #00000012;
+    }
+    h1 { text-align: center; color: #2563eb; }
+    .subtitle { text-align: center; color: #64748b; }
+    .progress {
+      background: #e2e8f0;
+      height: 9px;
+      border-radius: 20px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    #bar {
+      background: #2563eb;
+      width: 0%;
+      height: 100%;
+      transition: width .3s;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+    }
+    .question {
+      font-size: 21px;
+      font-weight: bold;
+      margin: 25px 0;
+      line-height: 1.5;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 15px;
+      margin: 10px 0;
+      border: 2px solid #e2e8f0;
+      background: white;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .option:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+    }
+    .wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+    }
+    .explanation {
+      display: none;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 15px;
+      margin-top: 20px;
+      line-height: 1.7;
+      border-radius: 5px;
+    }
+    .next {
+      display: none;
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .next:hover { background: #1d4ed8; }
+    #result { display: none; text-align: center; }
+    .score { font-size: 48px; color: #2563eb; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Subject Position Quiz</h1>
+    <p class="subtitle">영어 문장에서 주어의 위치 찾기</p>
+
+    <section id="quiz">
+      <div class="meta">
+        <span id="number"></span>
+        <span id="score">Score: 0</span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="question" id="question"></div>
+      <div id="options"></div>
+      <div class="explanation" id="explanation"></div>
+      <button class="next" id="next" onclick="nextQuestion()">
+        다음 문제 →
+      </button>
+    </section>
+
+    <section id="result">
+      <h2>Quiz Complete!</h2>
+      <p>최종 점수</p>
+      <h2 class="score" id="finalScore"></h2>
+      <p id="feedback"></p>
+      <button class="next" style="display:block"
+              onclick="restartQuiz()">다시 풀기</button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "1. 다음 문장의 주어는? 'The little boy plays soccer.'",
+        options: ["The little boy", "plays", "soccer", "little"],
+        answer: 0,
+        explain: "'The little boy'가 주어입니다. 주어는 동사 plays 앞에 위치합니다."
+      },
+      {
+        q: "2. 빈칸에 알맞은 주어는? '_____ is studying English.'",
+        options: ["Quickly", "She", "At school", "Study"],
+        answer: 1,
+        explain: "'She'는 주격 대명사로, 동사 is 앞에서 주어 역할을 합니다."
+      },
+      {
+        q: "3. 다음 중 올바른 문장은?",
+        options: [
+          "Likes Mary music.",
+          "Music Mary likes.",
+          "Mary likes music.",
+          "Likes music Mary."
+        ],
+        answer: 2,
+        explain: "기본 평서문은 주어 + 동사 + 목적어 순서입니다."
+      },
+      {
+        q: "4. 다음 문장의 주어는? 'Reading books is fun.'",
+        options: ["books", "fun", "is", "Reading books"],
+        answer: 3,
+        explain: "'Reading books'는 동명사구이며 문장 전체의 주어입니다."
+      },
+      {
+        q: "5. 올바른 문장을 고르세요.",
+        options: [
+          "My friends are happy.",
+          "Are happy my friends.",
+          "Happy are my friends.",
+          "My friends happy are."
+        ],
+        answer: 0,
+        explain: "일반적인 평서문에서는 주어 My friends가 동사 are 앞에 옵니다."
+      },
+      {
+        q: "6. 다음 문장의 주어는? 'What he said was surprising.'",
+        options: [
+          "he",
+          "What he said",
+          "surprising",
+          "said"
+        ],
+        answer: 1,
+        explain: "'What he said'는 명사절이며 문장 전체에서 주어 역할을 합니다."
+      },
+      {
+        q: "7. 올바른 의문문을 고르세요.",
+        options: [
+          "You are happy?",
+          "Happy are you?",
+          "Are you happy?",
+          "Are happy you?"
+        ],
+        answer: 2,
+        explain: "일반적인 be동사 의문문에서는 be동사가 주어 앞에 옵니다."
+      },
+      {
+        q: "8. 다음 문장의 주어는? 'There is a cat under the table.'",
+        options: [
+          "There",
+          "under the table",
+          "is",
+          "a cat"
+        ],
+        answer: 3,
+        explain: "'There'는 형식상 자리를 채우는 말이고, 'a cat'이 실제로 존재하는 대상입니다."
+      },
+      {
+        q: "9. 빈칸에 알맞은 표현은? '_____ makes me happy.'",
+        options: [
+          "Listening to music",
+          "Listen music",
+          "Happily",
+          "To listening music"
+        ],
+        answer: 0,
+        explain: "'Listening to music'은 동명사구로 주어 자리에 올 수 있습니다."
+      },
+      {
+        q: "10. 올바른 문장을 고르세요.",
+        options: [
+          "Is important to exercise.",
+          "It is important to exercise.",
+          "Important it is exercise.",
+          "To exercise it important."
+        ],
+        answer: 1,
+        explain: "'It'은 가주어이고 'to exercise'는 진주어입니다."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function showQuestion() {
+      answered = false;
+      const item = questions[current];
+
+      document.getElementById("number").textContent =
+        `Question ${current + 1} / ${questions.length}`;
+      document.getElementById("score").textContent =
+        `Score: ${score}`;
+      document.getElementById("bar").style.width =
+        `${current / questions.length * 100}%`;
+      document.getElementById("question").textContent = item.q;
+
+      const options = document.getElementById("options");
+      options.innerHTML = "";
+
+      item.options.forEach((choice, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+        btn.onclick = () => checkAnswer(index);
+        options.appendChild(btn);
+      });
+
+      document.getElementById("explanation").style.display = "none";
+      document.getElementById("next").style.display = "none";
+    }
+
+    function checkAnswer(selected) {
+      if (answered) return;
+      answered = true;
+
+      const item = questions[current];
+      const buttons = document.querySelectorAll(".option");
+
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        if (index === item.answer) btn.classList.add("correct");
+        if (index === selected && selected !== item.answer) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      if (selected === item.answer) score++;
+
+      document.getElementById("score").textContent = `Score: ${score}`;
+
+      const explanation = document.getElementById("explanation");
+      explanation.style.display = "block";
+      explanation.textContent =
+        (selected === item.answer ? "✅ 정답입니다! " : "❌ 오답입니다. ") +
+        item.explain;
+
+      const next = document.getElementById("next");
+      next.style.display = "block";
+      next.textContent =
+        current === questions.length - 1 ? "결과 확인" : "다음 문제 →";
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("finalScore").textContent =
+          `${score} / ${questions.length}`;
+        document.getElementById("feedback").textContent =
+          score === 10 ? "완벽해요! 주어의 위치를 잘 이해하고 있어요." :
+          score >= 7 ? "잘했어요! 조금만 더 연습해 보세요." :
+          "주어의 위치를 복습하고 다시 도전해 보세요.";
+      }
+    }
+
+    function restartQuiz() {
+      current = 0;
+      score = 0;
+      document.getElementById("result").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+
