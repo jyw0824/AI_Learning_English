@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -105,7 +105,7 @@
 <body>
   <main class="container">
     <h1>Subject Position Quiz</h1>
-    <p class="subtitle">영어 문장에서 주어의 위치 찾기</p>
+    <p class="subtitle">Practice identifying subjects in English sentences</p>
 
     <section id="quiz">
       <div class="meta">
@@ -117,36 +117,36 @@
       <div id="options"></div>
       <div class="explanation" id="explanation"></div>
       <button class="next" id="next" onclick="nextQuestion()">
-        다음 문제 →
+        Next Question →
       </button>
     </section>
 
     <section id="result">
       <h2>Quiz Complete!</h2>
-      <p>최종 점수</p>
+      <p>Your Final Score</p>
       <h2 class="score" id="finalScore"></h2>
       <p id="feedback"></p>
       <button class="next" style="display:block"
-              onclick="restartQuiz()">다시 풀기</button>
+              onclick="restartQuiz()">Try Again</button>
     </section>
   </main>
 
   <script>
     const questions = [
       {
-        q: "1. 다음 문장의 주어는? 'The little boy plays soccer.'",
+        q: "Which part is the subject of the sentence? 'The little boy plays soccer.'",
         options: ["The little boy", "plays", "soccer", "little"],
         answer: 0,
         explain: "'The little boy'가 주어입니다. 주어는 동사 plays 앞에 위치합니다."
       },
       {
-        q: "2. 빈칸에 알맞은 주어는? '_____ is studying English.'",
+        q: "Choose the correct subject to complete the sentence: '_____ is studying English.'",
         options: ["Quickly", "She", "At school", "Study"],
         answer: 1,
         explain: "'She'는 주격 대명사로, 동사 is 앞에서 주어 역할을 합니다."
       },
       {
-        q: "3. 다음 중 올바른 문장은?",
+        q: "Which sentence has the correct subject position?",
         options: [
           "Likes Mary music.",
           "Music Mary likes.",
@@ -157,13 +157,13 @@
         explain: "기본 평서문은 주어 + 동사 + 목적어 순서입니다."
       },
       {
-        q: "4. 다음 문장의 주어는? 'Reading books is fun.'",
+        q: "What is the subject of this sentence? 'Reading books is fun.'",
         options: ["books", "fun", "is", "Reading books"],
         answer: 3,
         explain: "'Reading books'는 동명사구이며 문장 전체의 주어입니다."
       },
       {
-        q: "5. 올바른 문장을 고르세요.",
+        q: "Which sentence follows the correct subject-verb order?",
         options: [
           "My friends are happy.",
           "Are happy my friends.",
@@ -174,7 +174,7 @@
         explain: "일반적인 평서문에서는 주어 My friends가 동사 are 앞에 옵니다."
       },
       {
-        q: "6. 다음 문장의 주어는? 'What he said was surprising.'",
+        q: "Identify the subject of the main clause: 'What he said was surprising.'",
         options: [
           "he",
           "What he said",
@@ -185,7 +185,7 @@
         explain: "'What he said'는 명사절이며 문장 전체에서 주어 역할을 합니다."
       },
       {
-        q: "7. 올바른 의문문을 고르세요.",
+        q: "Which is the correct standard question form?",
         options: [
           "You are happy?",
           "Happy are you?",
@@ -196,7 +196,7 @@
         explain: "일반적인 be동사 의문문에서는 be동사가 주어 앞에 옵니다."
       },
       {
-        q: "8. 다음 문장의 주어는? 'There is a cat under the table.'",
+        q: "Which phrase is the notional subject in 'There is a cat under the table'?",
         options: [
           "There",
           "under the table",
@@ -207,7 +207,7 @@
         explain: "'There'는 형식상 자리를 채우는 말이고, 'a cat'이 실제로 존재하는 대상입니다."
       },
       {
-        q: "9. 빈칸에 알맞은 표현은? '_____ makes me happy.'",
+        q: "Choose the correct subject phrase: '_____ makes me happy.'",
         options: [
           "Listening to music",
           "Listen music",
@@ -218,7 +218,7 @@
         explain: "'Listening to music'은 동명사구로 주어 자리에 올 수 있습니다."
       },
       {
-        q: "10. 올바른 문장을 고르세요.",
+        q: "Which sentence correctly uses a dummy subject?",
         options: [
           "Is important to exercise.",
           "It is important to exercise.",
@@ -240,8 +240,7 @@
 
       document.getElementById("number").textContent =
         `Question ${current + 1} / ${questions.length}`;
-      document.getElementById("score").textContent =
-        `Score: ${score}`;
+      document.getElementById("score").textContent = `Score: ${score}`;
       document.getElementById("bar").style.width =
         `${current / questions.length * 100}%`;
       document.getElementById("question").textContent = item.q;
@@ -283,13 +282,13 @@
       const explanation = document.getElementById("explanation");
       explanation.style.display = "block";
       explanation.textContent =
-        (selected === item.answer ? "✅ 정답입니다! " : "❌ 오답입니다. ") +
+        (selected === item.answer ? "✅ Correct! " : "❌ Incorrect. ") +
         item.explain;
 
       const next = document.getElementById("next");
       next.style.display = "block";
       next.textContent =
-        current === questions.length - 1 ? "결과 확인" : "다음 문제 →";
+        current === questions.length - 1 ? "View Results" : "Next Question →";
     }
 
     function nextQuestion() {
@@ -302,9 +301,9 @@
         document.getElementById("finalScore").textContent =
           `${score} / ${questions.length}`;
         document.getElementById("feedback").textContent =
-          score === 10 ? "완벽해요! 주어의 위치를 잘 이해하고 있어요." :
-          score >= 7 ? "잘했어요! 조금만 더 연습해 보세요." :
-          "주어의 위치를 복습하고 다시 도전해 보세요.";
+          score === 10 ? "Excellent! You have mastered subject position!" :
+          score >= 7 ? "Great job! Keep practicing!" :
+          "Keep studying subject position and try again!";
       }
     }
 
@@ -320,4 +319,3 @@
   </script>
 </body>
 </html>
-
