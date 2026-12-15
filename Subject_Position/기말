@@ -4,421 +4,611 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>관계대명사 객관식 테스트</title>
+<title>관계대명사 학습 및 퀴즈</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f1f5fb;
-  padding: 20px;
-  color: #263445;
+    margin: 0;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: #f1f5f9;
+    color: #263449;
+    line-height: 1.7;
 }
+
 .container {
-  max-width: 750px;
-  margin: auto;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
 }
-h1 { text-align:center; color:#2455a4; }
-.guide {
-  background:#eaf2ff;
-  padding:15px;
-  border-radius:10px;
-  line-height:1.8;
+
+header {
+    background: linear-gradient(135deg, #2563eb, #6366f1);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 25px;
 }
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #2563eb;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #dbe3ef;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #eaf1ff;
+    color: #1d4ed8;
+}
+
+.highlight {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.note {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
 .question {
-  border:1px solid #dce3ee;
-  padding:18px;
-  margin-top:20px;
-  border-radius:10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 20px 0;
 }
-.question h3 { color:#2455a4; }
-label {
-  display:block;
-  background:#f5f7fa;
-  padding:12px;
-  margin:7px 0;
-  border-radius:7px;
-  cursor:pointer;
+
+.question:last-child {
+    border-bottom: none;
 }
-label:hover { background:#e2edff; }
-button {
-  padding:13px 22px;
-  margin:15px 5px;
-  border:0;
-  border-radius:8px;
-  background:#2455a4;
-  color:white;
-  font-size:16px;
-  cursor:pointer;
+
+.question h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
 }
-.result {
-  display:none;
-  background:#eaf2ff;
-  padding:20px;
-  border-radius:10px;
-  margin-top:20px;
+
+.choice {
+    display: block;
+    padding: 10px 14px;
+    margin: 8px 0;
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
 }
+
+.choice:hover {
+    background: #eff6ff;
+    border-color: #60a5fa;
+}
+
+.choice input {
+    margin-right: 10px;
+}
+
+.choice.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+}
+
+.choice.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+}
+
 .explanation {
-  display:none;
-  background:#f0f8f2;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  line-height:1.7;
+    display: none;
+    background: #f0fdf4;
+    border-left: 4px solid #22c55e;
+    padding: 13px;
+    margin-top: 12px;
+    border-radius: 6px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px;
+}
+
+.submit {
+    background: #2563eb;
+    color: white;
+}
+
+.reset {
+    background: #64748b;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.button-area {
+    text-align: center;
+    padding: 15px;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    background: #eff6ff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.score {
+    font-size: 38px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    table {
+        font-size: 13px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<h1>📘 관계대명사 TEST</h1>
-<p style="text-align:center">WHO · WHOM · WHOSE</p>
+<header>
+    <h1>📘 관계대명사 완전 정복</h1>
+    <p>Who · Whom · Whose · Which · That</p>
+    <p>개념 학습과 실전 객관식 퀴즈</p>
+</header>
 
-<div class="guide">
-<b>핵심 개념</b><br>
-① WHO : 사람 + 주격<br>
-② WHOM : 사람 + 목적격<br>
-③ WHOSE : 사람·동물·사물 + 소유격<br>
-④ WHICH : 사물·동물 + 주격 또는 목적격
+<!-- 개념 학습 -->
+
+<section class="card">
+<h2>1. 관계대명사란?</h2>
+
+<p>
+관계대명사는 앞에 나오는 명사(선행사)를 설명하면서
+두 문장을 연결하는 역할을 하는 대명사입니다.
+</p>
+
+<p><b>예문</b></p>
+
+<p>
+I know the boy. He is playing soccer.
+</p>
+
+<p class="highlight">
+I know the boy who is playing soccer.
+</p>
+
+<p>
+나는 축구를 하고 있는 그 소년을 안다.
+</p>
+</section>
+
+<section class="card">
+<h2>2. 관계대명사의 종류와 선택 기준</h2>
+
+<table>
+<tr>
+<th>관계대명사</th>
+<th>선행사</th>
+<th>문장 속 역할</th>
+<th>의미</th>
+</tr>
+
+<tr>
+<td><b>who</b></td>
+<td>사람</td>
+<td>주격</td>
+<td>~하는 사람</td>
+</tr>
+
+<tr>
+<td><b>whom</b></td>
+<td>사람</td>
+<td>목적격</td>
+<td>~하는 사람을</td>
+</tr>
+
+<tr>
+<td><b>whose</b></td>
+<td>사람, 동물, 사물</td>
+<td>소유격</td>
+<td>~의</td>
+</tr>
+
+<tr>
+<td><b>which</b></td>
+<td>사물, 동물</td>
+<td>주격 / 목적격</td>
+<td>~하는 것</td>
+</tr>
+
+<tr>
+<td><b>that</b></td>
+<td>사람, 사물, 동물</td>
+<td>주격 / 목적격</td>
+<td>~하는 사람, 것</td>
+</tr>
+</table>
+
+<div class="note">
+<b>핵심 선택 기준!</b><br>
+① 사람 + 주어 역할 → who<br>
+② 사람 + 목적어 역할 → whom<br>
+③ 소유 관계 → whose<br>
+④ 사물·동물 + 주어 또는 목적어 → which<br>
+⑤ that은 사람과 사물 모두 가능하지만,
+계속적 용법에서는 사용할 수 없습니다.
+</div>
+</section>
+
+<section class="card">
+<h2>3. 사람과 사물·동물의 차이</h2>
+
+<p><b>① 사람을 나타낼 때</b></p>
+
+<p>
+The man <span class="highlight">who</span> lives here is my uncle.
+</p>
+<p>여기 사는 남자는 나의 삼촌이다.</p>
+
+<p>
+The girl <span class="highlight">whom</span> I met is kind.
+</p>
+<p>내가 만난 소녀는 친절하다.</p>
+
+<p>
+The student <span class="highlight">whose</span> father is a doctor is Tom.
+</p>
+<p>아버지가 의사인 학생은 Tom이다.</p>
+
+<hr>
+
+<p><b>② 사물과 동물을 나타낼 때</b></p>
+
+<p>
+This is the book <span class="highlight">which</span> I bought.
+</p>
+<p>이것은 내가 산 책이다.</p>
+
+<p>
+I have a dog <span class="highlight">whose</span> tail is long.
+</p>
+<p>나는 꼬리가 긴 개를 가지고 있다.</p>
+
+<div class="note">
+<b>주의!</b><br>
+who와 whom은 일반적으로 사람을 선행사로 사용합니다.
+사물이나 동물을 설명할 때는 which 또는 that을 사용합니다.
+단, 소유 관계를 나타내는 whose는 사람뿐 아니라 동물과
+사물에도 사용할 수 있습니다.
+</div>
+</section>
+
+<section class="card">
+<h2>4. who, whom, whose 구별하기</h2>
+
+<table>
+<tr>
+<th>구분</th>
+<th>판별 방법</th>
+<th>예문</th>
+</tr>
+
+<tr>
+<td>who</td>
+<td>뒤에 동사가 오는 주격</td>
+<td>The boy who runs</td>
+</tr>
+
+<tr>
+<td>whom</td>
+<td>뒤에 주어+동사가 오는 목적격</td>
+<td>The boy whom I like</td>
+</tr>
+
+<tr>
+<td>whose</td>
+<td>뒤에 명사가 오는 소유격</td>
+<td>The boy whose mother</td>
+</tr>
+</table>
+
+<div class="note">
+<b>시험 핵심 암기법</b><br>
+WHO = 주격 (누가?)<br>
+WHOM = 목적격 (누구를?)<br>
+WHOSE = 소유격 (누구의?)
+</div>
+</section>
+
+<!-- 퀴즈 -->
+
+<section class="card">
+<h2>5. 실전 객관식 문제 (5문제)</h2>
+
+<p>각 문항을 읽고 가장 알맞은 관계대명사를 선택하세요.</p>
+
+<form id="quiz">
+
+<div class="question" data-answer="who">
+<h3>문제 1. 다음 빈칸에 알맞은 것은?</h3>
+
+<p>The boy (　　 ) is playing the piano is my brother.</p>
+
+<label class="choice"><input type="radio" name="q1" value="who"> ① who</label>
+<label class="choice"><input type="radio" name="q1" value="whom"> ② whom</label>
+<label class="choice"><input type="radio" name="q1" value="whose"> ③ whose</label>
+<label class="choice"><input type="radio" name="q1" value="which"> ④ which</label>
+
+<div class="explanation">
+<b>정답: ① who</b><br>
+선행사는 사람(The boy)이며, 관계대명사 뒤에
+is playing이라는 동사가 바로 이어집니다.
+따라서 주격 관계대명사 who가 정답입니다.
+</div>
 </div>
 
-<div id="quiz"></div>
+<div class="question" data-answer="whom">
+<h3>문제 2. 다음 빈칸에 알맞은 것은?</h3>
 
-<center>
-<button onclick="check()">정답 확인</button>
-<button onclick="resetQuiz()">다시 풀기</button>
-</center>
+<p>The woman (　　 ) I met yesterday is a teacher.</p>
 
-<div class="result" id="result">
-<h2 id="score"></h2>
+<label class="choice"><input type="radio" name="q2" value="who"> ① who</label>
+<label class="choice"><input type="radio" name="q2" value="whom"> ② whom</label>
+<label class="choice"><input type="radio" name="q2" value="whose"> ③ whose</label>
+<label class="choice"><input type="radio" name="q2" value="which"> ④ which</label>
+
+<div class="explanation">
+<b>정답: ② whom</b><br>
+선행사는 사람(The woman)이고,
+I met 뒤에는 목적어가 필요합니다.
+관계대명사는 met의 목적어 역할을 하므로
+목적격 whom이 정답입니다.
+※ 실제 회화에서는 who도 목적격으로 자주 사용됩니다.
+</div>
+</div>
+
+<div class="question" data-answer="whose">
+<h3>문제 3. 다음 빈칸에 알맞은 것은?</h3>
+
+<p>The student (　　 ) father is a doctor won the prize.</p>
+
+<label class="choice"><input type="radio" name="q3" value="who"> ① who</label>
+<label class="choice"><input type="radio" name="q3" value="whom"> ② whom</label>
+<label class="choice"><input type="radio" name="q3" value="whose"> ③ whose</label>
+<label class="choice"><input type="radio" name="q3" value="which"> ④ which</label>
+
+<div class="explanation">
+<b>정답: ③ whose</b><br>
+아버지가 그 학생의 아버지라는 소유 관계를 나타냅니다.
+뒤에 명사 father가 있으므로 소유격 whose가 정답입니다.
+</div>
+</div>
+
+<div class="question" data-answer="whose">
+<h3>문제 4. 다음 빈칸에 알맞은 것은?</h3>
+
+<p>I have a dog (　　 ) ears are very big.</p>
+
+<label class="choice"><input type="radio" name="q4" value="who"> ① who</label>
+<label class="choice"><input type="radio" name="q4" value="whom"> ② whom</label>
+<label class="choice"><input type="radio" name="q4" value="whose"> ③ whose</label>
+<label class="choice"><input type="radio" name="q4" value="which"> ④ which</label>
+
+<div class="explanation">
+<b>정답: ③ whose</b><br>
+선행사는 동물(a dog)입니다.
+귀(ears)가 개의 소유 또는 신체 일부라는 관계를 나타내므로
+whose가 정답입니다.
+사물이나 동물에도 whose를 사용할 수 있다는 점을 기억하세요.
+</div>
+</div>
+
+<div class="question" data-answer="whom">
+<h3>문제 5. 다음 문장의 빈칸에 가장 알맞은 것은?</h3>
+
+<p>The man to (　　 ) I spoke was very kind.</p>
+
+<label class="choice"><input type="radio" name="q5" value="who"> ① who</label>
+<label class="choice"><input type="radio" name="q5" value="whom"> ② whom</label>
+<label class="choice"><input type="radio" name="q5" value="whose"> ③ whose</label>
+<label class="choice"><input type="radio" name="q5" value="which"> ④ which</label>
+
+<div class="explanation">
+<b>정답: ② whom</b><br>
+전치사 to 뒤에는 목적격이 필요합니다.
+선행사가 사람(The man)이므로 whom이 정답입니다.<br>
+참고: 전치사 바로 뒤에는 목적격 whom을 사용합니다.
+</div>
+</div>
+
+<div class="button-area">
+<button type="button" class="submit" onclick="checkAnswers()">
+정답 확인 및 채점
+</button>
+
+<button type="button" class="reset" onclick="resetQuiz()">
+다시 풀기
+</button>
+</div>
+
+</form>
+
+<div id="result">
+<h2>🎉 학습 결과</h2>
+<div class="score" id="score"></div>
 <p id="message"></p>
+<p id="detail"></p>
 </div>
+
+</section>
+
+<footer>
+관계대명사 학습 프로그램 | English Grammar Practice
+</footer>
 
 </div>
 
 <script>
-const questions = [
-{
-q:"1. The boy _____ is playing soccer is my brother.",
-t:"축구를 하고 있는 소년은 나의 남동생이다.",
-c:["whom","who","whose","which"],
-a:1,
-e:"WHO가 정답입니다. The boy는 사람이고, 관계대명사 뒤에 동사 is playing이 있으므로 주어 역할을 하는 주격이 필요합니다."
-},
-{
-q:"2. The woman _____ I met yesterday is a teacher.",
-t:"내가 어제 만난 여성은 선생님이다.",
-c:["who","whose","whom","which"],
-a:2,
-e:"WHOM이 정답입니다. met의 목적어가 빠져 있으므로 목적격 관계대명사 whom을 사용합니다. 목적격 who도 실제 영어에서 쓰입니다."
-},
-{
-q:"3. I know a girl _____ father is a doctor.",
-t:"나는 아버지가 의사인 소녀를 알고 있다.",
-c:["who","whom","whose","which"],
-a:2,
-e:"WHOSE가 정답입니다. father 앞에 소유격이 필요합니다. whose father는 '그 소녀의 아버지'라는 의미입니다."
-},
-{
-q:"4. Look at the dog _____ tail is very long.",
-t:"꼬리가 매우 긴 저 개를 보아라.",
-c:["who","whom","whose","which"],
-a:2,
-e:"WHOSE가 정답입니다. 동물의 소유 관계도 whose로 나타낼 수 있습니다. whose tail은 '그 개의 꼬리'라는 뜻입니다."
-},
-{
-q:"5. 다음 중 문법적으로 옳은 문장은?",
-t:"관계대명사의 쓰임을 생각해 보세요.",
-c:[
-"The man whose lives next door is kind.",
-"The man whom is my teacher is kind.",
-"The man who lives next door is kind.",
-"The man which lives next door is kind."
-],
-a:2,
-e:"③이 정답입니다. The man은 사람이며 뒤에 동사 lives가 이어지므로 주격 관계대명사 who를 사용합니다."
-}
-];
 
-function render() {
-  const quiz = document.getElementById("quiz");
-  quiz.innerHTML = "";
+function checkAnswers() {
 
-  questions.forEach((q,i) => {
-    let html = `
-      <div class="question">
-      <h3>${q.q}</h3>
-      <p>${q.t}</p>`;
+    const questions = document.querySelectorAll(".question");
+    let correct = 0;
+    let unanswered = 0;
 
-    q.c.forEach((choice,j) => {
-      html += `
-        <label>
-        <input type="radio" name="q${i}" value="${j}">
-        ${["①","②","③","④"][j]} ${choice}
-        </label>`;
+    questions.forEach((question, index) => {
+
+        const answer = question.dataset.answer;
+        const selected = question.querySelector("input:checked");
+        const explanation = question.querySelector(".explanation");
+        const choices = question.querySelectorAll(".choice");
+
+        explanation.style.display = "block";
+
+        choices.forEach(choice => {
+            choice.classList.remove("correct", "wrong");
+        });
+
+        if (!selected) {
+            unanswered++;
+        }
+
+        if (selected && selected.value === answer) {
+            correct++;
+        }
+
+        choices.forEach(choice => {
+
+            const input = choice.querySelector("input");
+
+            if (input.value === answer) {
+                choice.classList.add("correct");
+            }
+
+            if (selected &&
+                input.value === selected.value &&
+                selected.value !== answer) {
+                choice.classList.add("wrong");
+            }
+
+            input.disabled = true;
+        });
+
     });
 
-    html += `
-      <div class="explanation" id="ex${i}"></div>
-      </div>`;
+    const score = correct * 20;
 
-    quiz.innerHTML += html;
-  });
-}
+    document.getElementById("score").textContent =
+        score + "점";
 
-function check() {
-  let score = 0;
+    document.getElementById("message").textContent =
+        correct === 5 ? "완벽합니다! 관계대명사를 잘 이해했어요!" :
+        correct >= 3 ? "잘했습니다! 조금만 더 복습해 보세요." :
+        "개념을 다시 학습하고 도전해 보세요!";
 
-  questions.forEach((q,i) => {
-    const selected = document.querySelector(
-      'input[name="q'+i+'"]:checked'
-    );
+    document.getElementById("detail").textContent =
+        "정답: " + correct + "개 / 오답: " +
+        (5 - correct) + "개 / 미응답: " + unanswered + "개";
 
-    const ex = document.getElementById("ex"+i);
-    ex.style.display = "block";
+    document.getElementById("result").style.display = "block";
 
-    if (selected && Number(selected.value) === q.a) {
-      score++;
-      ex.innerHTML = "<b style='color:green'>✓ 정답!</b><br>" + q.e;
-    } else {
-      ex.innerHTML = "<b style='color:red'>✗ 오답 또는 미응답</b><br>정답: " +
-        ["①","②","③","④"][q.a] + "<br>" + q.e;
-    }
-  });
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
-  document.getElementById("result").style.display = "block";
-  document.getElementById("score").textContent =
-    "총점: " + score * 20 + "점 (" + score + "/5)";
-  document.getElementById("message").textContent =
-    score === 5 ? "🎉 완벽합니다! 모두 정답입니다!" :
-    score >= 3 ? "👍 잘했습니다! 해설을 확인하세요." :
-    "📖 개념을 다시 공부하고 도전해 보세요.";
-
-  document.getElementById("result").scrollIntoView({
-    behavior:"smooth"
-  });
 }
 
 function resetQuiz() {
-  render();
-  document.getElementById("result").style.display = "none";
-  window.scrollTo(0,0);
-}
 
-render();
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>관계대명사 객관식 테스트</title>
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5fb;
-  padding: 20px;
-  color: #263445;
-}
-.container {
-  max-width: 750px;
-  margin: auto;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-}
-h1 { text-align:center; color:#2455a4; }
-.guide {
-  background:#eaf2ff;
-  padding:15px;
-  border-radius:10px;
-  line-height:1.8;
-}
-.question {
-  border:1px solid #dce3ee;
-  padding:18px;
-  margin-top:20px;
-  border-radius:10px;
-}
-.question h3 { color:#2455a4; }
-label {
-  display:block;
-  background:#f5f7fa;
-  padding:12px;
-  margin:7px 0;
-  border-radius:7px;
-  cursor:pointer;
-}
-label:hover { background:#e2edff; }
-button {
-  padding:13px 22px;
-  margin:15px 5px;
-  border:0;
-  border-radius:8px;
-  background:#2455a4;
-  color:white;
-  font-size:16px;
-  cursor:pointer;
-}
-.result {
-  display:none;
-  background:#eaf2ff;
-  padding:20px;
-  border-radius:10px;
-  margin-top:20px;
-}
-.explanation {
-  display:none;
-  background:#f0f8f2;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  line-height:1.7;
-}
-</style>
-</head>
+    document.getElementById("quiz").reset();
 
-<body>
-<div class="container">
+    document.querySelectorAll(".question").forEach(question => {
 
-<h1>📘 관계대명사 TEST</h1>
-<p style="text-align:center">WHO · WHOM · WHOSE</p>
+        question.querySelector(".explanation").style.display = "none";
 
-<div class="guide">
-<b>핵심 개념</b><br>
-① WHO : 사람 + 주격<br>
-② WHOM : 사람 + 목적격<br>
-③ WHOSE : 사람·동물·사물 + 소유격<br>
-④ WHICH : 사물·동물 + 주격 또는 목적격
-</div>
+        question.querySelectorAll(".choice").forEach(choice => {
+            choice.classList.remove("correct", "wrong");
 
-<div id="quiz"></div>
+            const input = choice.querySelector("input");
+            input.disabled = false;
+        });
 
-<center>
-<button onclick="check()">정답 확인</button>
-<button onclick="resetQuiz()">다시 풀기</button>
-</center>
-
-<div class="result" id="result">
-<h2 id="score"></h2>
-<p id="message"></p>
-</div>
-
-</div>
-
-<script>
-const questions = [
-{
-q:"1. The boy _____ is playing soccer is my brother.",
-t:"축구를 하고 있는 소년은 나의 남동생이다.",
-c:["whom","who","whose","which"],
-a:1,
-e:"WHO가 정답입니다. The boy는 사람이고, 관계대명사 뒤에 동사 is playing이 있으므로 주어 역할을 하는 주격이 필요합니다."
-},
-{
-q:"2. The woman _____ I met yesterday is a teacher.",
-t:"내가 어제 만난 여성은 선생님이다.",
-c:["who","whose","whom","which"],
-a:2,
-e:"WHOM이 정답입니다. met의 목적어가 빠져 있으므로 목적격 관계대명사 whom을 사용합니다. 목적격 who도 실제 영어에서 쓰입니다."
-},
-{
-q:"3. I know a girl _____ father is a doctor.",
-t:"나는 아버지가 의사인 소녀를 알고 있다.",
-c:["who","whom","whose","which"],
-a:2,
-e:"WHOSE가 정답입니다. father 앞에 소유격이 필요합니다. whose father는 '그 소녀의 아버지'라는 의미입니다."
-},
-{
-q:"4. Look at the dog _____ tail is very long.",
-t:"꼬리가 매우 긴 저 개를 보아라.",
-c:["who","whom","whose","which"],
-a:2,
-e:"WHOSE가 정답입니다. 동물의 소유 관계도 whose로 나타낼 수 있습니다. whose tail은 '그 개의 꼬리'라는 뜻입니다."
-},
-{
-q:"5. 다음 중 문법적으로 옳은 문장은?",
-t:"관계대명사의 쓰임을 생각해 보세요.",
-c:[
-"The man whose lives next door is kind.",
-"The man whom is my teacher is kind.",
-"The man who lives next door is kind.",
-"The man which lives next door is kind."
-],
-a:2,
-e:"③이 정답입니다. The man은 사람이며 뒤에 동사 lives가 이어지므로 주격 관계대명사 who를 사용합니다."
-}
-];
-
-function render() {
-  const quiz = document.getElementById("quiz");
-  quiz.innerHTML = "";
-
-  questions.forEach((q,i) => {
-    let html = `
-      <div class="question">
-      <h3>${q.q}</h3>
-      <p>${q.t}</p>`;
-
-    q.c.forEach((choice,j) => {
-      html += `
-        <label>
-        <input type="radio" name="q${i}" value="${j}">
-        ${["①","②","③","④"][j]} ${choice}
-        </label>`;
     });
 
-    html += `
-      <div class="explanation" id="ex${i}"></div>
-      </div>`;
+    document.getElementById("result").style.display = "none";
 
-    quiz.innerHTML += html;
-  });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
 
-function check() {
-  let score = 0;
-
-  questions.forEach((q,i) => {
-    const selected = document.querySelector(
-      'input[name="q'+i+'"]:checked'
-    );
-
-    const ex = document.getElementById("ex"+i);
-    ex.style.display = "block";
-
-    if (selected && Number(selected.value) === q.a) {
-      score++;
-      ex.innerHTML = "<b style='color:green'>✓ 정답!</b><br>" + q.e;
-    } else {
-      ex.innerHTML = "<b style='color:red'>✗ 오답 또는 미응답</b><br>정답: " +
-        ["①","②","③","④"][q.a] + "<br>" + q.e;
-    }
-  });
-
-  document.getElementById("result").style.display = "block";
-  document.getElementById("score").textContent =
-    "총점: " + score * 20 + "점 (" + score + "/5)";
-  document.getElementById("message").textContent =
-    score === 5 ? "🎉 완벽합니다! 모두 정답입니다!" :
-    score >= 3 ? "👍 잘했습니다! 해설을 확인하세요." :
-    "📖 개념을 다시 공부하고 도전해 보세요.";
-
-  document.getElementById("result").scrollIntoView({
-    behavior:"smooth"
-  });
-}
-
-function resetQuiz() {
-  render();
-  document.getElementById("result").style.display = "none";
-  window.scrollTo(0,0);
-}
-
-render();
 </script>
+
 </body>
 </html>
